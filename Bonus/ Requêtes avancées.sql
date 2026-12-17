@@ -2,10 +2,16 @@
 
 --  afficher chaque livraison avec le nom du livreur responsable en utilisant une jointure.
 select  c.name,d.description,d.amount,d.status,d.delivery_date from couriers as c inner join deliveries d on c.id_courier = d.courier_id
+
+
 --  afficher tous les livreurs avec le nombre de livraisons associées, y compris ceux qui n'ont effectué aucune livraison.
     select c.name,count(d.id_deliver) from couriers as c left join deliveries as d on c.id_courier = d.courier_id group by name;
+
+
 --  identifier les livreurs qui n'ont encore effectué aucune livraison.
 select c.name from couriers as c left join deliveries d on c.id_courier = d.courier_id  where d.id_deliver is null;
+
+
 --  calculer le montant total des livraisons pour chaque livreur.
 select  c.name,sum(amount) as tatal_montant from couriers as c inner  join  deliveries d on c.id_courier = d.courier_id group by c.name;
 --  calculer le nombre de livraisons effectuées par chaque livreur.
