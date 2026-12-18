@@ -9,10 +9,10 @@ const amount = document.getElementById("amount");
 const referenceError = document.getElementById("referenceError");
 const amountError = document.getElementById("amountError");
 const message=document.getElementById("messageValidation");
-
+const count = document.getElementById("listCounter");
 let deliveries = await fetchDeliveries();
 let couriers = await fetchCouriers();
-
+count.textContent= `${deliveries.length} livrations`
 //  afficher les donnes dans la table
 function remplirTable()
 {
@@ -40,7 +40,7 @@ form.addEventListener("submit",async(e)=>{
     deliveries=await fetchDeliveries();
     remplirTable()
     statistique();
-
+    count.textContent= `${deliveries.length} livrations`
 })
 
 
