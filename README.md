@@ -56,6 +56,40 @@ git clone [https://github.com/Bajbouji-Mariem/Delivery-Service.git](https://gith
 cd Delivery_Manager
 ```
 
+### Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `formulaire.html` | Structure de l'interface |
+| `style.css` | Styles de l'application |
+| `script.js` | Gestion des interactions et Fetch API |
+| `config.php` | Connexion à MySQL |
+| `get.php` | Récupération des données |
+| `insert.php` | Ajout des livraisons |
+| `data.php` | Insertion et manipulation des données |
+| `database.php` | Création de la base de données |
+| `queries.php` | Recherche et filtrage et statistique|
+
+## 📁 Structure du projet
+
+```text
+Delivery_Manager/
+├── data.sql
+├── database.sql
+├── queries.sql
+├── Bonus/
+│   ├── formulaire.html
+│   ├── Requêtes avancées.sql
+│   ├── style.css
+│   └── script.js
+│
+├── backend/
+│   ├── config.php
+│   ├── get.php
+│   └── insert.php
+├── erd.png
+└── README.md
+```
 ### 3. Configurer la base de données
 
 - Démarrer le conteneur MySQL avec Docker.
