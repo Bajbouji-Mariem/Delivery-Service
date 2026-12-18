@@ -4,7 +4,14 @@
 
     require_once "config.php";
 
-    $sql = "SELECT * FROM deliveries";
+    if($_GET["table"]==="couriers")
+      {
+            $sql = "SELECT * FROM couriers";
+      }
+    if($_GET["table"]==="deliveries")
+      {
+        $sql = "SELECT * FROM couriers INNER JOIN deliveries ON couriers.id_courier=deliveries.courier_id ORDER BY deliveries.id_deliver ASC";
+      }
     
     $stmt = $conn->prepare($sql);
     

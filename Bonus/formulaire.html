@@ -49,7 +49,7 @@
 
         <section class="welcome">
             <div>
-                <span class="welcome-tag">CENTRE DE CONTRÔLE</span>
+                <span class="welcome-tag text-red">CENTRE DE CONTRÔLE</span>
                 <h2>Bonjour, bienvenue 👋</h2>
                 <p>Gérez vos commandes et vos opérations de livraison.</p>
             </div>
@@ -99,9 +99,11 @@
                             type="text"
                             id="reference"
                             name="order_reference"
-                            placeholder="Ex : CMD-2026-001"
+                            placeholder="Ex :1031"
                             required
                         >
+                        <small id="referenceError" class="hidden">
+                        </small>
                     </div>
 
                     <div class="field">
@@ -110,11 +112,12 @@
                             type="number"
                             id="amount"
                             name="amount"
-                            min="0.01"
                             step="0.01"
                             placeholder="250.00"
                             required
                         >
+                         <small id="amountError" class="hidden">
+                        </small>
                     </div>
 
                     <div class="field full">
@@ -152,9 +155,6 @@
                     <div class="field full">
                         <label for="courier">Livreur responsable *</label>
                         <select id="courier" name="courier_id" required>
-                            <option value="" disabled selected>
-                                Sélectionner un livreur
-                            </option>
                         </select>
                     </div>
 
@@ -168,13 +168,14 @@
                             Réinitialiser
                         </button>
 
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit"  class="btn btn-primary">
                             + Enregistrer la livraison
                         </button>
                     </div>
                 </div>
 
-                <p id="feedback" class="feedback"></p>
+                 <small id="messageValidation" class="hidden">
+                </small>
 
             </form>
 
